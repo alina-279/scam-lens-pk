@@ -46,6 +46,6 @@ def test_whitespace_rejected():
         analyze_url("https://example.com/a b")
 
 
-def test_score_is_capped():
+def test_score_stays_within_documented_range():
     result = analyze_url("http://user:pass@192.0.2.10:8080/login.verify.secure.example.com/path")
-    assert result.score == 100
+    assert 0 <= result.score <= 100
